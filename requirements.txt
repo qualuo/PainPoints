@@ -1,0 +1,4 @@
+# Production dependencies
+fastapi[standard]==0.115.0
+aiosqlite==0.20.0
+pydantic-settings==2.7.0

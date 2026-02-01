@@ -1,0 +1,1474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PainPoints</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --bg-subtle: #f5f5f7;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-solid: #ffffff;
+      --surface-elevated: rgba(255, 255, 255, 0.9);
+      --border: rgba(0, 0, 0, 0.06);
+      --border-focus: rgba(0, 0, 0, 0.12);
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #86868b;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --success: #34c759;
+      --error: #ff3b30;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.08);
+      --shadow-glow: 0 0 0 4px rgba(0, 113, 227, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --bg-subtle: #1c1c1e;
+        --surface: rgba(28, 28, 30, 0.72);
+        --surface-solid: #1c1c1e;
+        --surface-elevated: rgba(44, 44, 46, 0.9);
+        --border: rgba(255, 255, 255, 0.08);
+        --border-focus: rgba(255, 255, 255, 0.16);
+        --text-primary: #f5f5f7;
+        --text-secondary: #a1a1a6;
+        --text-tertiary: #6e6e73;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Subtle background pattern */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(120, 119, 198, 0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(0, 113, 227, 0.04), transparent);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(250, 250, 250, 0.72);
+      border-bottom: 1px solid var(--border);
+      transition: transform var(--transition-smooth), opacity var(--transition-smooth);
+    }
+
+    header.hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      header {
+        background: rgba(0, 0, 0, 0.72);
+      }
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.2px;
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--bg);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      backdrop-filter: blur(8px);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.9); }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--text-tertiary);
+      max-width: 420px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      padding-bottom: 80px;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      transition: box-shadow var(--transition-smooth), transform var(--transition-smooth);
+      overflow: hidden;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-header {
+      margin-bottom: 24px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 14px;
+      color: var(--text-tertiary);
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+      outline: none;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .form-input:hover,
+    .form-select:hover,
+    .form-textarea:hover {
+      border-color: var(--border-focus);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .form-textarea {
+      min-height: 100px;
+      max-height: 300px;
+      resize: none;
+      line-height: 1.6;
+      overflow-y: auto;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .char-count {
+      font-variant-numeric: tabular-nums;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .char-count.visible {
+      opacity: 1;
+    }
+
+    .char-count.warning {
+      color: var(--error);
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236e6e73' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 5.5L8 9l3.5-3.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    /* Quick Tags */
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      user-select: none;
+    }
+
+    .tag:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-focus);
+    }
+
+    .tag.active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg);
+    }
+
+    /* Row Layout */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 500px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Impact Selector */
+    .impact-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .impact-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .impact-level {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+    }
+
+    .impact-segments {
+      display: flex;
+      gap: 6px;
+    }
+
+    .impact-segment {
+      flex: 1;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      user-select: none;
+    }
+
+    .impact-segment:hover {
+      border-color: var(--border-focus);
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+    }
+
+    .impact-segment.active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .impact-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-weight: 500;
+    }
+
+    /* Collapsible */
+    .collapsible {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .collapsible-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+
+    .collapsible-trigger:hover {
+      background: var(--bg-subtle);
+    }
+
+    .collapsible-icon {
+      width: 20px;
+      height: 20px;
+      transition: transform var(--transition-smooth);
+    }
+
+    .collapsible.open .collapsible-icon {
+      transform: rotate(180deg);
+    }
+
+    .collapsible-content {
+      display: none;
+      padding: 0 16px 16px;
+    }
+
+    .collapsible.open .collapsible-content {
+      display: block;
+      animation: fadeIn var(--transition-smooth);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Submit Button */
+    .btn-submit {
+      width: 100%;
+      padding: 16px 24px;
+      margin-top: 24px;
+      background: var(--text-primary);
+      color: var(--bg);
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-submit .btn-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity var(--transition-fast);
+    }
+
+    .kbd-hint {
+      font-size: 11px;
+      opacity: 0.6;
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    .btn-submit.loading .btn-text {
+      opacity: 0;
+    }
+
+    .btn-submit .spinner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .btn-submit.loading .spinner {
+      opacity: 1;
+    }
+
+    .spinner-circle {
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top-color: var(--bg);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Status Message */
+    .status-message {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      animation: slideUp var(--transition-bounce);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .status-message.visible {
+      display: flex;
+    }
+
+    .status-message.success {
+      background: rgba(52, 199, 89, 0.1);
+      color: #248a3d;
+    }
+
+    .status-message.error {
+      background: rgba(255, 59, 48, 0.1);
+      color: #d70015;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .status-message.success {
+        background: rgba(52, 199, 89, 0.15);
+        color: #30d158;
+      }
+      .status-message.error {
+        background: rgba(255, 59, 48, 0.15);
+        color: #ff453a;
+      }
+    }
+
+    .status-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 500px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      padding: 20px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      text-align: center;
+      transition: transform var(--transition-fast);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Section Divider */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 16px;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Area Breakdown */
+    .area-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .area-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      transition: background var(--transition-fast);
+    }
+
+    .area-item:hover {
+      background: var(--border);
+    }
+
+    .area-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-transform: capitalize;
+    }
+
+    .area-metrics {
+      display: flex;
+      gap: 12px;
+    }
+
+    .area-metric {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      font-weight: 500;
+    }
+
+    .area-metric strong {
+      color: var(--text-secondary);
+    }
+
+    /* Notes List */
+    .notes-list {
+      max-height: 400px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      margin: 0 -8px;
+      padding: 0 8px;
+    }
+
+    .notes-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .notes-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .notes-list::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 100px;
+    }
+
+    .note-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .note-item:last-child {
+      border-bottom: none;
+    }
+
+    .note-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .note-badge {
+      display: inline-flex;
+      padding: 4px 10px;
+      background: var(--bg-subtle);
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: capitalize;
+    }
+
+    .note-severity {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+    }
+
+    .severity-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+    }
+
+    .severity-dot.high {
+      background: var(--error);
+    }
+
+    .severity-dot.medium {
+      background: #ff9500;
+    }
+
+    .severity-dot.low {
+      background: var(--success);
+    }
+
+    .note-content {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .note-meta {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-tertiary);
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px;
+      opacity: 0.4;
+    }
+
+    .empty-text {
+      font-size: 14px;
+    }
+
+    /* Privacy Note */
+    .privacy-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      margin-top: 20px;
+    }
+
+    .privacy-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--text-tertiary);
+    }
+
+    .privacy-text {
+      font-size: 13px;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-tertiary);
+      font-size: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero {
+        padding: 32px 0 24px;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .stat-card {
+        padding: 14px 8px;
+      }
+
+      .stat-value {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          PainPoints
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Internal
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Secure & Private
+      </div>
+      <h1>Share what's slowing you down</h1>
+      <p>Your feedback helps us identify friction points and improve workflows across the organization.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="main-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Submit feedback</h2>
+          <p class="card-subtitle">Description is required. Everything else is optional.</p>
+        </div>
+
+        <form id="pain-form" autocomplete="on">
+          <div class="form-group">
+            <label class="form-label" for="description">What's the issue?</label>
+            <textarea
+              class="form-textarea"
+              id="description"
+              name="description"
+              minlength="10"
+              placeholder="Describe the problem, where it happens, and its impact..."
+            ></textarea>
+            <div class="form-hint">
+              <span>Be specific about the context and impact</span>
+              <span class="char-count" id="char-count">0</span>
+            </div>
+            <div class="quick-tags">
+              <span class="tag" data-snippet="Happens every time.">Consistent</span>
+              <span class="tag" data-snippet="Started this week.">Recent</span>
+              <span class="tag" data-snippet="Blocks customers.">Blocking</span>
+              <span class="tag" data-snippet="Workaround exists.">Has workaround</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="area">Category</label>
+              <select class="form-select" id="area" name="area">
+                <option value="general">General</option>
+                <option value="product">Product</option>
+                <option value="billing">Billing</option>
+                <option value="onboarding">Onboarding</option>
+                <option value="performance">Performance</option>
+                <option value="support">Support</option>
+                <option value="data">Data</option>
+              </select>
+              <div class="quick-tags" style="margin-top: 10px;">
+                <span class="tag area-tag" data-area="product">Product</span>
+                <span class="tag area-tag" data-area="billing">Billing</span>
+                <span class="tag area-tag" data-area="performance">Perf</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="impact-selector">
+                <div class="impact-header">
+                  <label class="form-label" style="margin: 0;">Impact level</label>
+                  <span class="impact-level" id="impact-level">Moderate</span>
+                </div>
+                <input type="hidden" id="severity" name="severity" value="3">
+                <div class="impact-segments">
+                  <button type="button" class="impact-segment" data-value="1">1</button>
+                  <button type="button" class="impact-segment" data-value="2">2</button>
+                  <button type="button" class="impact-segment active" data-value="3">3</button>
+                  <button type="button" class="impact-segment" data-value="4">4</button>
+                  <button type="button" class="impact-segment" data-value="5">5</button>
+                </div>
+                <div class="impact-hints">
+                  <span>Minor</span>
+                  <span>Critical</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible" id="optional-fields">
+            <button type="button" class="collapsible-trigger">
+              <span>Additional details</span>
+              <svg class="collapsible-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="collapsible-content">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="role">Team / Function</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="role"
+                    name="role"
+                    maxlength="120"
+                    placeholder="e.g., Engineering, Support"
+                  >
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="name">Your name</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="name"
+                    name="name"
+                    maxlength="120"
+                    autocomplete="name"
+                    placeholder="Optional"
+                  >
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input
+                  class="form-input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  maxlength="200"
+                  autocomplete="email"
+                  placeholder="For follow-up questions"
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="privacy-note">
+            <svg class="privacy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span class="privacy-text">Please avoid including sensitive or customer-identifying information.</span>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submit-btn">
+            <span class="btn-text">
+              Submit
+              <span class="kbd-hint">⌘↵</span>
+            </span>
+            <span class="spinner">
+              <span class="spinner-circle"></span>
+            </span>
+          </button>
+
+          <div class="status-message" id="status-message">
+            <svg class="status-icon success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <svg class="status-icon error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="15" y1="9" x2="9" y2="15"/>
+              <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+            <span id="status-text"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Overview</h2>
+          <p class="card-subtitle">Live insights from all submissions</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="total-count">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="top-area">—</div>
+            <div class="stat-label">Top Area</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="top-keyword">—</div>
+            <div class="stat-label">Keyword</div>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <span class="section-title">By Category</span>
+        </div>
+
+        <div class="area-list" id="area-breakdown">
+          <div class="empty-state">
+            <div class="empty-text">No data yet</div>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <span class="section-title">Recent Submissions</span>
+        </div>
+
+        <div class="notes-list" id="notes-list">
+          <div class="empty-state">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            <div class="empty-text">No submissions yet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      For internal use only
+    </div>
+  </footer>
+
+  <script>
+    // DOM Elements
+    const form = document.getElementById('pain-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const statusMessage = document.getElementById('status-message');
+    const statusText = document.getElementById('status-text');
+    const severityInput = document.getElementById('severity');
+    const impactLevel = document.getElementById('impact-level');
+    const impactSegments = document.querySelectorAll('.impact-segment');
+    const collapsible = document.getElementById('optional-fields');
+    const collapsibleTrigger = collapsible.querySelector('.collapsible-trigger');
+    const areaSelect = document.getElementById('area');
+    const descriptionField = document.getElementById('description');
+    const charCount = document.getElementById('char-count');
+    const header = document.querySelector('header');
+
+    // Stats elements
+    const totalCountEl = document.getElementById('total-count');
+    const topAreaEl = document.getElementById('top-area');
+    const topKeywordEl = document.getElementById('top-keyword');
+    const areaBreakdownEl = document.getElementById('area-breakdown');
+    const notesListEl = document.getElementById('notes-list');
+
+    // Auto-focus description on load
+    setTimeout(() => descriptionField.focus(), 100);
+
+    // Auto-grow textarea
+    function autoGrow(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 300) + 'px';
+    }
+
+    // Character counter
+    function updateCharCount() {
+      const len = descriptionField.value.length;
+      charCount.textContent = len;
+      charCount.classList.toggle('visible', len > 0);
+      charCount.classList.toggle('warning', len > 0 && len < 10);
+    }
+
+    descriptionField.addEventListener('input', () => {
+      autoGrow(descriptionField);
+      updateCharCount();
+    });
+
+    // Cmd/Ctrl + Enter to submit
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        e.preventDefault();
+        if (!submitBtn.disabled) {
+          form.requestSubmit();
+        }
+      }
+    });
+
+    // Hide header on scroll down, show on scroll up
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY;
+          if (currentScrollY > lastScrollY && currentScrollY > 80) {
+            header.classList.add('hidden');
+          } else {
+            header.classList.remove('hidden');
+          }
+          lastScrollY = currentScrollY;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    // Impact selector
+    const impactLabels = { 1: 'Minor', 2: 'Low', 3: 'Moderate', 4: 'High', 5: 'Critical' };
+
+    impactSegments.forEach(segment => {
+      segment.addEventListener('click', () => {
+        const value = segment.dataset.value;
+        severityInput.value = value;
+        impactLevel.textContent = impactLabels[value];
+        impactSegments.forEach(s => s.classList.remove('active'));
+        segment.classList.add('active');
+      });
+    });
+
+    // Collapsible toggle
+    collapsibleTrigger.addEventListener('click', () => {
+      collapsible.classList.toggle('open');
+    });
+
+    // Quick tags for description
+    document.querySelectorAll('.tag[data-snippet]').forEach(tag => {
+      tag.addEventListener('click', () => {
+        const snippet = tag.dataset.snippet;
+        if (!descriptionField.value.includes(snippet)) {
+          descriptionField.value = descriptionField.value
+            ? `${descriptionField.value} ${snippet}`
+            : snippet;
+        }
+        descriptionField.focus();
+
+        // Visual feedback
+        tag.classList.add('active');
+        setTimeout(() => tag.classList.remove('active'), 200);
+      });
+    });
+
+    // Area quick tags
+    document.querySelectorAll('.area-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        const area = tag.dataset.area;
+        areaSelect.value = area;
+
+        // Update active state
+        document.querySelectorAll('.area-tag').forEach(t => t.classList.remove('active'));
+        tag.classList.add('active');
+      });
+    });
+
+    // Form submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Start loading
+      submitBtn.classList.add('loading');
+      submitBtn.disabled = true;
+      hideStatus();
+
+      const payload = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        role: form.role.value.trim(),
+        area: form.area.value,
+        severity: parseInt(form.severity.value),
+        description: form.description.value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/painpoints', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || 'Something went wrong');
+        }
+
+        showStatus('Thank you! Your feedback has been recorded.', 'success');
+        form.reset();
+        severityInput.value = 3;
+        impactLevel.textContent = 'Moderate';
+        impactSegments.forEach(s => s.classList.toggle('active', s.dataset.value === '3'));
+        document.querySelectorAll('.area-tag').forEach(t => t.classList.remove('active'));
+
+        await refreshData();
+      } catch (err) {
+        showStatus(err.message, 'error');
+      } finally {
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+      }
+    });
+
+    function showStatus(message, type) {
+      statusText.textContent = message;
+      statusMessage.className = `status-message visible ${type}`;
+
+      // Auto-hide success messages
+      if (type === 'success') {
+        setTimeout(hideStatus, 5000);
+      }
+    }
+
+    function hideStatus() {
+      statusMessage.className = 'status-message';
+    }
+
+    // Data loading
+    async function refreshData() {
+      await Promise.all([loadInsights(), loadNotes()]);
+    }
+
+    async function loadInsights() {
+      try {
+        const res = await fetch('/api/insights');
+        const data = await res.json();
+
+        // Update stats
+        totalCountEl.textContent = data.total_reports || 0;
+
+        if (data.by_area && data.by_area.length > 0) {
+          topAreaEl.textContent = capitalize(data.by_area[0].area);
+
+          // Area breakdown
+          areaBreakdownEl.innerHTML = data.by_area.map(area => `
+            <div class="area-item">
+              <span class="area-name">${escapeHtml(area.area)}</span>
+              <div class="area-metrics">
+                <span class="area-metric"><strong>${area.count}</strong> reports</span>
+                <span class="area-metric">avg <strong>${area.avg_severity}</strong></span>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          topAreaEl.textContent = '—';
+          areaBreakdownEl.innerHTML = '<div class="empty-state"><div class="empty-text">No data yet</div></div>';
+        }
+
+        if (data.top_keywords && data.top_keywords.length > 0) {
+          topKeywordEl.textContent = capitalize(data.top_keywords[0].keyword);
+        } else {
+          topKeywordEl.textContent = '—';
+        }
+      } catch (err) {
+        console.error('Failed to load insights:', err);
+      }
+    }
+
+    async function loadNotes() {
+      try {
+        const res = await fetch('/api/painpoints');
+        const data = await res.json();
+
+        if (!data.items || data.items.length === 0) {
+          notesListEl.innerHTML = `
+            <div class="empty-state">
+              <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <div class="empty-text">No submissions yet</div>
+            </div>
+          `;
+          return;
+        }
+
+        notesListEl.innerHTML = data.items.slice(0, 20).map(item => {
+          const date = new Date(item.created_at);
+          const timeAgo = getTimeAgo(date);
+          const severityClass = item.severity >= 4 ? 'high' : item.severity >= 3 ? 'medium' : 'low';
+
+          return `
+            <div class="note-item">
+              <div class="note-header">
+                <span class="note-badge">${escapeHtml(item.area || 'general')}</span>
+                <span class="note-severity">
+                  <span class="severity-dot ${severityClass}"></span>
+                  Impact ${item.severity}
+                </span>
+              </div>
+              <div class="note-content">${escapeHtml(item.description)}</div>
+              <div class="note-meta">${escapeHtml(item.role || 'Unknown')} · ${escapeHtml(item.name || 'Anonymous')} · ${timeAgo}</div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error('Failed to load notes:', err);
+      }
+    }
+
+    function getTimeAgo(date) {
+      const seconds = Math.floor((new Date() - date) / 1000);
+
+      const intervals = {
+        year: 31536000,
+        month: 2592000,
+        week: 604800,
+        day: 86400,
+        hour: 3600,
+        minute: 60
+      };
+
+      for (const [unit, secondsInUnit] of Object.entries(intervals)) {
+        const interval = Math.floor(seconds / secondsInUnit);
+        if (interval >= 1) {
+          return `${interval} ${unit}${interval !== 1 ? 's' : ''} ago`;
+        }
+      }
+
+      return 'Just now';
+    }
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Update keyboard hint for OS
+    const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    document.querySelector('.kbd-hint').textContent = isMac ? '⌘↵' : 'Ctrl+↵';
+
+    // Initial load
+    refreshData();
+
+  </script>
+</body>
+</html>
