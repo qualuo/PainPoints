@@ -134,6 +134,48 @@ uvicorn app.main:app --reload
 └── docker-compose.yml    # Local orchestration
 ```
 
+## Roadmap
+
+Future improvements for a robust, scalable solution:
+
+### Database
+- [ ] PostgreSQL support for high concurrency
+- [ ] Connection pooling
+- [ ] Database migrations (Alembic)
+- [ ] Read replicas for analytics queries
+
+### Authentication & Authorization
+- [ ] API key authentication
+- [ ] OAuth2 / SSO integration
+- [ ] Role-based access control (admin, viewer)
+- [ ] Audit logging
+
+### Scalability
+- [ ] Redis for rate limiting (distributed)
+- [ ] Redis/Memcached for caching insights
+- [ ] Horizontal scaling with load balancer
+- [ ] Background job queue (Celery/ARQ) for analytics
+
+### Observability
+- [ ] Prometheus metrics endpoint
+- [ ] OpenTelemetry tracing
+- [ ] Sentry error tracking
+- [ ] Health check with dependency status
+
+### Features
+- [ ] Pagination for pain points list
+- [ ] Search and filtering
+- [ ] Export to CSV/JSON
+- [ ] Webhook notifications
+- [ ] AI-powered categorization
+- [ ] Duplicate detection
+
+### Infrastructure
+- [ ] Kubernetes manifests
+- [ ] Terraform/Pulumi IaC
+- [ ] CI/CD with staging environment
+- [ ] Automated backups
+
 ## License
 
 [MIT](LICENSE)
